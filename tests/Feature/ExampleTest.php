@@ -16,6 +16,8 @@ class ExampleTest extends TestCase
      */
     public function test_the_application_returns_a_successful_response(): void
     {
+        Carbon::setTestNow(Carbon::create(2026, 11, 18, 23, 59, 59, 'America/Sao_Paulo'));
+
         $response = $this->get('/');
 
         $response->assertStatus(200);
@@ -73,24 +75,24 @@ class ExampleTest extends TestCase
         Carbon::setTestNow();
     }
 
-    public function test_automatic_redirect_to_chippower_when_registration_opens_at_midnight(): void
+    public function test_automatic_redirect_to_arenna_when_registration_opens_at_midnight(): void
     {
         // 19 de Novembro de 2026 às 00:00:01 (Meia-noite em diante)
         Carbon::setTestNow(Carbon::create(2026, 11, 19, 0, 0, 1, 'America/Sao_Paulo'));
 
         $this->assertTrue(AppServiceProvider::isRegistrationOpen());
         $this->assertSame(
-            'https://www.chippower.com.br/evento.php?slug=one-move-run-brasil',
+            'https://arenna.run/event/one-move-brasilia',
             AppServiceProvider::getRegistrationUrl()
         );
 
-        // Acesso à rota de inscrições redireciona diretamente para o Chippower
+        // Acesso à rota de inscrições redireciona diretamente para a Arenna
         $response = $this->get('/inscricoes-em-breve');
-        $response->assertRedirect('https://www.chippower.com.br/evento.php?slug=one-move-run-brasil');
+        $response->assertRedirect('https://arenna.run/event/one-move-brasilia');
 
-        // Na home, o botão agora aponta diretamente para o Chippower
+        // Na home, o botão agora aponta diretamente para a Arenna
         $responseHome = $this->get('/');
-        $responseHome->assertSee('https://www.chippower.com.br/evento.php?slug=one-move-run-brasil', false);
+        $responseHome->assertSee('https://arenna.run/event/one-move-brasilia', false);
 
         Carbon::setTestNow();
     }

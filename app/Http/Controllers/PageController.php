@@ -69,7 +69,7 @@ class PageController extends Controller
     public function inscricoesEmBreve(): View|RedirectResponse
     {
         if (AppServiceProvider::isRegistrationOpen()) {
-            return redirect()->away(AppServiceProvider::CHIPPOWER_REGISTRATION_URL);
+            return redirect()->away(AppServiceProvider::REGISTRATION_URL);
         }
 
         return view('pages.inscricoes-breve');

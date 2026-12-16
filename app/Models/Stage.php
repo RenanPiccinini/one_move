@@ -56,7 +56,7 @@ class Stage extends Model
     public function getRegistrationLinkAttribute($value): string
     {
         if ($this->slug === 'brasilia' && AppServiceProvider::isRegistrationOpen()) {
-            return AppServiceProvider::CHIPPOWER_REGISTRATION_URL;
+            return AppServiceProvider::REGISTRATION_URL;
         }
 
         return $value ?? route('pages.inscricoes-breve');

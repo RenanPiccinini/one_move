@@ -8,7 +8,7 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    public const CHIPPOWER_REGISTRATION_URL = 'https://www.chippower.com.br/evento.php?slug=one-move-run-brasil';
+    public const REGISTRATION_URL = 'https://arenna.run/event/one-move-brasilia';
 
     /**
      * Determine if registrations are currently open (from midnight of Nov 18 to Nov 19, 2026 BRT onwards).
@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
     public static function getRegistrationUrl(): string
     {
         return self::isRegistrationOpen()
-            ? self::CHIPPOWER_REGISTRATION_URL
+            ? self::REGISTRATION_URL
             : route('pages.inscricoes-breve');
     }
 

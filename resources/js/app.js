@@ -178,13 +178,13 @@ window.startCountdown = function (targetDateString, containerPrefix = 'cd') {
     setInterval(update, 1000);
 };
 
-// Registration Redirect Handler (Auto-redirects to Chippower from Nov 19 00:00 BRT onwards)
-const CHIPPOWER_REGISTRATION_URL = 'https://www.chippower.com.br/evento.php?slug=one-move-run-brasil';
+// Registration Redirect Handler (Auto-redirects to Arenna from Nov 19 00:00 BRT onwards)
+const REGISTRATION_URL = 'https://arenna.run/event/one-move-brasilia';
 const REGISTRATION_OPENING_TIME = new Date('2026-11-19T00:00:00-03:00').getTime();
 
 window.openRegistrationRedirect = function () {
     if (Date.now() >= REGISTRATION_OPENING_TIME) {
-        window.location.href = CHIPPOWER_REGISTRATION_URL;
+        window.location.href = REGISTRATION_URL;
     } else {
         window.location.href = '/inscricoes-em-breve';
     }
@@ -214,8 +214,8 @@ Alpine.data('countdownPreVenda', (targetDateString = '2026-11-19T00:00:00-03:00'
             this.seconds = '00';
             this.isExpired = true;
             if (this.timer) clearInterval(this.timer);
-            // Automatic redirect to Chippower when countdown completes
-            window.location.href = CHIPPOWER_REGISTRATION_URL;
+            // Automatic redirect to Arenna when countdown completes
+            window.location.href = REGISTRATION_URL;
             return;
         }
 

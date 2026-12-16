@@ -248,7 +248,7 @@
                     this.seconds = '00';
                     this.isExpired = true;
                     if (this.timer) clearInterval(this.timer);
-                    window.location.href = 'https://www.chippower.com.br/evento.php?slug=one-move-run-brasil';
+                    window.location.href = 'https://arenna.run/event/one-move-brasilia';
                     return;
                 }
 
